@@ -41,13 +41,27 @@
   color: #888;
 }
 @media print {
-  /* Sembunyikan sidebar dan tombol-tombol saat dicetak */
-  aside, button, select, input[type="date"] {
+  /* Sembunyikan sidebar dan kontrol interaktif saat dicetak */
+  aside, button, select, input[type="date"], .no-print {
     display: none !important;
   }
-  /* Buat area utama mengambil lebar penuh */
-  main {
+
+  /* Lepas posisi fixed, tinggi terkunci, dan overflow agar multi-halaman jalan */
+  html, body, #root, main, main > div {
+    position: static !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
     margin-left: 0 !important;
     width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* Cegah baris tabel terpotong di tengah halaman */
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
