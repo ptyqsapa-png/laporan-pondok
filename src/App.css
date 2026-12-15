@@ -54,8 +54,10 @@
     overflow: visible !important;
   }
 
-  main {
-    margin-left: 0 !important;
+  html, body, #root, main {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
     width: 100% !important;
     max-width: none !important;
   }
