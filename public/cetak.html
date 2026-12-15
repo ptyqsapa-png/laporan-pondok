@@ -204,7 +204,7 @@
       <div class="pt-2 space-y-2">
         <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-wider uppercase font-serif">
           LAPORAN BULANAN<br>
-          YANBU'UL QUR'AN BOARDING SCHOOL 1 PATI PUTRI
+          YANBU'UL QUR'AN BOARDING SCHOOL 1 PATI PUTRA
         </h1>
         <div class="inline-block border-b-2 border-slate-900 pb-1">
           <h2 class="text-base sm:text-lg font-black uppercase text-blue-900 tracking-widest font-serif" id="coverLabelPeriode">
@@ -215,7 +215,7 @@
           Disampaikan dalam Rapat Bulanan<br>Yayasan Asem Bungkuk Pati
         </p>
         <p class="text-xs text-slate-500 italic font-serif" id="coverLabelTanggalRapat">
-          Kudus, 15 September 2026
+          Pati, 15 September 2026
         </p>
       </div>
 
@@ -261,7 +261,7 @@
         </h2>
         
         <p class="text-xs sm:text-sm text-slate-800 text-justify leading-relaxed indent-8 max-w-4xl mx-auto">
-          Laporan Kegiatan Bulanan Yanbu'ul Qur'an Boarding School 1 Pati Putri, periode <span id="pengesahanBulanTeks" class="font-bold">September 2026</span> Semester Gasal Tahun Ajaran 2026/2027 sebagai bahan evaluasi pelaksanaan Kegiatan Belajar Mengajar (KBM), Capaian Tahfidh Al-Qur'an, dan Akuntabilitas Keuangan Tabungan Santri di Yanbu'ul Qur'an Boarding School 1 Pati Putri Margorejo Kecamatan Wedarijaksa Kabupaten Pati telah disetujui oleh Tim untuk diajukan ke Ketua Yayasan Asem Bungkuk Sukoharjo Wedarijaksa Pati.
+          Laporan Kegiatan Bulanan Yanbu'ul Qur'an Boarding School 1 Pati, periode <span id="pengesahanBulanTeks" class="font-bold">September 2026</span> Semester Gasal Tahun Ajaran 2026/2027 sebagai bahan evaluasi pelaksanaan Kegiatan Belajar Mengajar (KBM), Capaian Tahfidh Al-Qur'an, dan Akuntabilitas Keuangan Tabungan Santri di Yanbu'ul Qur'an Boarding School 1 Pati Margorejo Kecamatan Wedarijaksa Kabupaten Pati telah disetujui oleh Tim untuk diajukan ke Ketua Yayasan Asem Bungkuk Sukoharjo Wedarijaksa Pati.
         </p>
 
         <p class="text-right text-xs sm:text-sm text-slate-700 mt-6 max-w-4xl mx-auto" id="pengesahanTanggalLokasi">
@@ -335,7 +335,7 @@
     let logoBase64 = '';
     let tulisanArabBase64 = '';
 
-    // Data Penunjang Tahfidh Putri
+    // Data Penunjang Tahfidh
     let ustadzahTahfidhData = [];
     let logsTahfidhData = [];
     let customTargetsLembaga = {};
@@ -460,7 +460,7 @@
     }
 
     if (document.getElementById('coverLabelTanggalRapat')) {
-      document.getElementById('coverLabelTanggalRapat').innerText = `Kudus, ${dateFormatted}`;
+      document.getElementById('coverLabelTanggalRapat').innerText = `Pati, ${dateFormatted}`;
     }
     if (document.getElementById('pengesahanTanggalLokasi')) {
       document.getElementById('pengesahanTanggalLokasi').innerText = `Pati, ${dateFormatted}`;
@@ -597,9 +597,9 @@
     async function fetchTahfidhTargets() {
       try {
         const [tlRes, tpRes, tdRes, uRes] = await Promise.all([
-          fetch(`${SUPABASE_URL}/rest/v1/target_lembaga_putri?select=*`, { headers: reqHeaders }),
-          fetch(`${SUPABASE_URL}/rest/v1/target_pojokan_putri?select=*`, { headers: reqHeaders }),
-          fetch(`${SUPABASE_URL}/rest/v1/target_deresan_putri?select=*`, { headers: reqHeaders }),
+          fetch(`${SUPABASE_URL}/rest/v1/target_lembaga_putra?select=*`, { headers: reqHeaders }),
+          fetch(`${SUPABASE_URL}/rest/v1/target_pojokan_putra?select=*`, { headers: reqHeaders }),
+          fetch(`${SUPABASE_URL}/rest/v1/target_deresan_putra?select=*`, { headers: reqHeaders }),
           fetch(`${SUPABASE_URL}/rest/v1/ustadzah?select=*`, { headers: reqHeaders })
         ]);
 
@@ -1732,7 +1732,7 @@
 
                 <div class="text-center mb-4">
                   <h2 class="text-sm sm:text-base font-black uppercase text-slate-900 tracking-wider">
-                    LAPORAN EVALUASI 3 TARGET KETAHFIDHAN SANTRI PUTRI
+                    LAPORAN EVALUASI 3 TARGET KETAHFIDHAN SANTRI PUTRA
                   </h2>
                   <p class="text-xs font-semibold text-slate-600 mt-0.5">
                     Unit Pengelola: <span class="text-blue-700 font-bold">Pondok Tahfidh Lilbanat</span> &bull; Periode: <span class="text-purple-700 font-bold">${bInfo.lengkap}</span>
@@ -1792,7 +1792,7 @@
                   <div>
                     <h3 class="text-xs font-black uppercase text-slate-800 tracking-wide mb-1.5 flex items-center gap-1.5">
                       <i class="fas fa-landmark text-amber-600"></i>
-                      <span>2. EVALUASI TARGET CAPAIAN LEMBAGA PUTRI (KELAS VII - XII)</span>
+                      <span>2. EVALUASI TARGET CAPAIAN LEMBAGA PUTRA (KELAS VII - XII)</span>
                     </h3>
                     <table class="tahfidh-table">
                       <thead>
@@ -1885,7 +1885,7 @@
 
                 <div class="text-center mb-2">
                   <h2 class="text-sm sm:text-base font-black uppercase text-slate-900 tracking-wider">
-                    REKAPITULASI PENDAPATAN HAFALAN SANTRI PUTRI PER KELAS
+                    REKAPITULASI PENDAPATAN HAFALAN SANTRI PUTRA PER KELAS
                   </h2>
                   <p class="text-xs font-semibold text-slate-600 mt-0.5">
                     Unit Kerja: <span class="text-blue-700 font-bold">Pondok Tahfidh Lilbanat</span> &bull; Periode Evaluasi: <span class="text-purple-700 font-bold">${bInfo.lengkap}</span>
@@ -1921,7 +1921,7 @@
                     </tbody>
                     <tfoot>
                       <tr class="bg-slate-200 font-black text-slate-900">
-                        <td class="text-center p-1.5 border border-slate-300 text-[10.5px]">JUMLAH SANTRI PUTRI AKTIF</td>
+                        <td class="text-center p-1.5 border border-slate-300 text-[10.5px]">JUMLAH SANTRI PUTRA AKTIF</td>
                         ${KELAS_KEYS_TAHFIDH.map(k => `<td class="text-center font-mono p-1.5 border border-slate-300 text-[10.5px]">${juzMatrix.total[k] || 0}</td>`).join('')}
                         <td class="text-center font-mono p-1.5 border border-slate-300 text-[10.5px]">${totSantriAktif}</td>
                       </tr>
@@ -1957,7 +1957,7 @@
 
                 <div class="text-center mb-3">
                   <h2 class="text-sm sm:text-base font-black uppercase text-slate-900 tracking-wider">
-                    REKAPITULASI CAPAIAN PER HALAQOH USTADZAH PUTRI
+                    REKAPITULASI CAPAIAN PER HALAQOH USTADZ
                   </h2>
                   <p class="text-xs font-semibold text-slate-600 mt-0.5">
                     Unit Kerja: <span class="text-blue-700 font-bold">Pondok Tahfidh Lilbanat</span> &bull; Periode Evaluasi: <span class="text-purple-700 font-bold">${bInfo.lengkap}</span>
@@ -2612,7 +2612,7 @@
 
               <div style="text-align: center; margin-bottom: 8pt;">
                 <p style="font-size: 10.5pt; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: 0.5px;">
-                  LAPORAN EVALUASI 3 TARGET KETAHFIDHAN SANTRI PUTRI
+                  LAPORAN EVALUASI 3 TARGET KETAHFIDHAN SANTRI
                 </p>
                 <p style="font-size: 8.5pt; font-weight: bold; margin: 1px 0 0 0; color: #1e3a8a;">
                   Unit Pengelola: Pondok Tahfidh Lilbanat &bull; Periode: ${bInfo.lengkap}
@@ -2752,7 +2752,7 @@
 
               <div style="text-align: center; margin-bottom: 8pt;">
                 <p style="font-size: 10.5pt; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: 0.5px;">
-                  REKAPITULASI PENDAPATAN HAFALAN SANTRI PUTRI PER KELAS
+                  REKAPITULASI PENDAPATAN HAFALAN SANTRI PER KELAS
                 </p>
                 <p style="font-size: 8.5pt; font-weight: bold; margin: 1px 0 0 0; color: #1e3a8a;">
                   Unit Pengelola: Pondok Tahfidh Lilbanat &bull; Periode: ${bInfo.lengkap}
@@ -2787,7 +2787,7 @@
                 </tbody>
                 <tfoot>
                   <tr style="background-color: #e2e8f0; font-weight: bold;">
-                    <td style="border: 1px solid #000000; padding: 3px; text-align: center;">TOTAL SANTRI PUTRI</td>
+                    <td style="border: 1px solid #000000; padding: 3px; text-align: center;">TOTAL SANTRI PUTRA</td>
                     ${KELAS_KEYS_TAHFIDH.map(k => `<td style="border: 1px solid #000000; padding: 3px; text-align: center;">${jmW.total[k] || 0}</td>`).join('')}
                     <td style="border: 1px solid #000000; padding: 3px; text-align: center;">${totSantriAktifW}</td>
                   </tr>
@@ -2854,7 +2854,7 @@
 
               <div style="text-align: center; margin-bottom: 8pt;">
                 <p style="font-size: 10.5pt; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: 0.5px;">
-                  LAPORAN REKAPITULASI KETAHFIDHAN SANTRI PUTRI PER HALAQOH
+                  LAPORAN REKAPITULASI KETAHFIDHAN SANTRI PER HALAQOH
                 </p>
                 <p style="font-size: 8.5pt; font-weight: bold; margin: 1px 0 0 0; color: #1e3a8a;">
                   Unit Pengelola: Pondok Tahfidh Lilbanat &bull; Periode: ${bInfo.lengkap}
@@ -3078,7 +3078,7 @@
                 <td align="center" style="text-align: center; padding-top: 0pt;">
                   <p style="font-size: 17pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 1.5px; line-height: 1.2;">
                     LAPORAN BULANAN<br>
-                    YANBU'UL QUR'AN BOARDING SCHOOL 1 PATI PUTRI
+                    YANBU'UL QUR'AN BOARDING SCHOOL 1 PATI
                   </p>
                   <div style="border-bottom: 2pt solid #000000; display: inline-block; padding-bottom: 2px; margin-top: 6pt;">
                     <p style="font-size: 13.5pt; font-weight: bold; margin: 0; color: #1e3a8a; text-transform: uppercase; letter-spacing: 2px;">
@@ -3089,7 +3089,7 @@
                     Disampaikan dalam Rapat Bulanan<br>Yayasan Asem Bungkuk Pati
                   </p>
                   <p style="font-size: 9pt; font-style: italic; margin: 3pt 0 0 0; color: #333333;">
-                    Kudus, ${dateFormatted}
+                    Pati, ${dateFormatted}
                   </p>
                 </td>
               </tr>
@@ -3148,7 +3148,7 @@
               <tr>
                 <td style="text-align: justify; font-size: 10pt; line-height: 1.4; padding: 0 40pt;">
                   <p style="text-indent: 30pt; margin: 0;">
-                    Laporan Kegiatan Bulanan Yanbu'ul Qur'an Boarding School 1 Pati Putri, periode <b>${bInfo.lengkap}</b> Semester Gasal Tahun Ajaran 2026/2027 sebagai bahan evaluasi pelaksanaan Kegiatan Belajar Mengajar (KBM), Capaian Tahfidh Al-Qur'an, dan Akuntabilitas Keuangan Tabungan Santri di Yanbu'ul Qur'an Boarding School 1 Pati Putri Margorejo Kecamatan Wedarijaksa Kabupaten Pati telah disetujui oleh Tim untuk diajukan ke Ketua Yayasan Asem Bungkuk Sukoharjo Wedarijaksa Pati.
+                    Laporan Kegiatan Bulanan Yanbu'ul Qur'an Boarding School 1 Pati, periode <b>${bInfo.lengkap}</b> Semester Gasal Tahun Ajaran 2026/2027 sebagai bahan evaluasi pelaksanaan Kegiatan Belajar Mengajar (KBM), Capaian Tahfidh Al-Qur'an, dan Akuntabilitas Keuangan Tabungan Santri di Yanbu'ul Qur'an Boarding School 1 Pati Margorejo Kecamatan Wedarijaksa Kabupaten Pati telah disetujui oleh Tim untuk diajukan ke Ketua Yayasan Asem Bungkuk Sukoharjo Wedarijaksa Pati.
                   </p>
                 </td>
               </tr>
