@@ -62,7 +62,7 @@
     max-width: none !important;
   }
 
-  table, thead, tbody, tr, td, th {
+  .print-table-wrap, table, thead, tbody, tr, td, th {
     overflow: visible !important;
     height: auto !important;
     max-height: none !important;
