@@ -4102,7 +4102,7 @@ const rekapSantriData = useMemo(() => {
         </div>
 
         {/* Tabel Rekapitulasi Utama */}
-        <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+        <div className="print-table-wrap overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
             <table className="w-full text-sm text-left">
                 <thead className="text-xs uppercase bg-slate-50 text-slate-500">
                     <tr>
