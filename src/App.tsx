@@ -434,7 +434,75 @@ const filteredRiwayatKebersihan = useMemo(() => {
 
     return mapped;
   }, [kamarList, laporanKebersihanList, rekapStartDate, rekapEndDate, rekapSort]);
-  
+  const handlePrintRekapPDF = () => {
+  const printWin = window.open('', '_blank', 'width=960,height=720');
+  if (!printWin) return;
+
+  const rowsHtml = processedRekapKamar
+    .map((item: any, idx: number) => {
+      const catatanList = Array.isArray(item.riwayatKasus) && item.riwayatKasus.length > 0
+        ? item.riwayatKasus
+            .map((c: any) => `• [${c.tanggal || '-'}] ${c.keterangan || c.catatan || c.deskripsi || '-'}`)
+            .join('<br/>')
+        : '-';
+
+      return `
+        <tr>
+          <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${idx + 1}</td>
+          <td style="border:1px solid #cbd5e1;padding:6px 8px;font-weight:700;">${item.nama_kamar ?? '-'}</td>
+          <td style="border:1px solid #cbd5e1;padding:6px 8px;">${item.jenjang ?? '-'}</td>
+          <td style="border:1px solid #cbd5e1;padding:6px 8px;">${item.wali_halaqoh ?? '-'}</td>
+          <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${item.totalKasus ?? 0} Kasus</td>
+          <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;">${item.persentase ?? '-'}</td>
+          <td style="border:1px solid #cbd5e1;padding:6px 8px;">${catatanList}</td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  printWin.document.write(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>Rekapitulasi Kebersihan Asrama</title>
+        <style>
+          @page { size: A4 portrait; margin: 12mm; }
+          body { font-family: Arial, sans-serif; font-size: 11px; color: #0f172a; margin: 0; }
+          h2 { margin: 0 0 4px 0; font-size: 16px; }
+          p { margin: 0 0 12px 0; color: #475569; font-size: 11px; }
+          table { width: 100%; border-collapse: collapse; }
+          th { background: #047857; color: #fff; border: 1px solid #047857; padding: 7px 8px; text-align: left; font-size: 10px; }
+          tr { break-inside: avoid; page-break-inside: avoid; }
+          thead { display: table-header-group; }
+        </style>
+      </head>
+      <body>
+        <h2>Data Rekapitulasi Kebersihan Asrama</h2>
+        <p>Periode: ${rekapStartDate || 'Semua'} s/d ${rekapEndDate || 'Semua'} | Urutan: ${rekapSort}</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:center;width:36px;">No</th>
+              <th>Nama Kamar</th>
+              <th>Jenjang</th>
+              <th>Wali Halaqoh</th>
+              <th style="text-align:center;">Jumlah Tidak Bersih</th>
+              <th style="text-align:center;">Persentase</th>
+              <th>Keterangan / Catatan Ketidakbersihan</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <script>
+          window.onload = function() {
+            window.print();
+          };
+        </script>
+      </body>
+    </html>
+  `);
+  printWin.document.close();
+};
   
   // State untuk Edit Laporan Kebersihan
   const [isEditKebersihanModalOpen, setIsEditKebersihanModalOpen] = useState(false);
@@ -4075,7 +4143,7 @@ const rekapSantriData = useMemo(() => {
         {/* --- TAMBAHKAN HEADER & TOMBOL CETAK DI SINI --- */}
         <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <h3 className="font-bold text-sm text-slate-800">Data Rekapitulasi Kebersihan</h3>
-            <button onClick={() => window.print()} className="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center gap-2 px-4 py-2 rounded-xl transition-all shadow-md" >
+            <button onClick={handlePrintRekapPDF} className="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center gap-2 px-4 py-2 rounded-xl transition-all shadow-md" >
                 <FileText className="w-4 h-4" /> {/* Gunakan ikon yang sudah ada */}
                 Cetak PDF
             </button>
