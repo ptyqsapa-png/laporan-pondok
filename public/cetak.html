@@ -697,13 +697,46 @@
         santriData = santriList;
         daftarNilaiData = nilaiList;
         logsTahfidhData = logsList;
+        
+// 1. Taruh di atas baris 701 (sebelum await preloadImagesAsBase64())
+const urlParams = new URLSearchParams(window.location.search);
+let konteksCetak = null;
+try {
+  const rawKonteks = localStorage.getItem('cetak_laporan_iku_aktif');
+  if (rawKonteks) konteksCetak = JSON.parse(rawKonteks);
+} catch (e) {
+  console.warn('Gagal membaca konteks localStorage:', e);
+}
 
+const unitDariDashboard = urlParams.get('unit') || konteksCetak?.unit || '';
+const bulanDariDashboard = urlParams.get('bulan') || konteksCetak?.bulan || '';
+
+if (bulanDariDashboard && typeof selectedBulan !== 'undefined') {
+  selectedBulan = bulanDariDashboard;
+  const inputBulanEl = document.querySelector('input[type="month"]');
+  if (inputBulanEl) inputBulanEl.value = bulanDariDashboard;
+}
         await preloadImagesAsBase64();
         await fetchTahfidhTargets();
         await fetchTabunganData();
         await loadCatatanBulan(selectedBulan);
         populateDivisiDropdown();
-        renderTableData('all');
+
+const unitFilterAktif = unitDariDashboard || 'all';
+const selectDivisiEl =
+  document.getElementById('divisiFilter') ||
+  document.querySelector('select[id*="divisi"], select[id*="unit"]');
+
+if (selectDivisiEl && unitDariDashboard) {
+  const hasOption = Array.from(selectDivisiEl.options).some(
+    (opt) => String(opt.value) === String(unitDariDashboard)
+  );
+  if (hasOption) {
+    selectDivisiEl.value = String(unitDariDashboard);
+  }
+}
+
+renderTableData(unitFilterAktif);
       } catch (err) {
         console.error('Error fetching data:', err);
         const container = document.getElementById('divisiTablesContainer');
