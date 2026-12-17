@@ -503,7 +503,31 @@ const filteredRiwayatKebersihan = useMemo(() => {
   `);
   printWin.document.close();
 };
-  
+const handleCetakLaporanIKU = () => {
+  const bulanAktif = String(laporanBulan ?? '');
+  const unitAktif = String(activeDivisionId ?? '');
+
+  try {
+    localStorage.setItem(
+      'cetak_laporan_iku_aktif',
+      JSON.stringify({
+        unit: unitAktif,
+        bulan: bulanAktif,
+        updatedAt: Date.now(),
+      })
+    );
+  } catch (err) {
+    console.error('Gagal menyimpan konteks cetak:', err);
+  }
+
+  const params = new URLSearchParams({
+    unit: unitAktif,
+    bulan: bulanAktif,
+  });
+
+  window.open(`cetak.html?${params.toString()}`, '_blank', 'noopener,noreferrer');
+};
+
   // State untuk Edit Laporan Kebersihan
   const [isEditKebersihanModalOpen, setIsEditKebersihanModalOpen] = useState(false);
   const [editKebersihanId, setEditKebersihanId] = useState('');
@@ -5569,14 +5593,13 @@ const rekapSantriData = useMemo(() => {
                   </div>
 
                   {/* Tombol Cetak yang mengarah ke berkas public/cetak.html */}
-                  <a
-                    href="cetak.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={handleCetakLaporanIKU}
                     className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold transition border border-white/20 flex items-center gap-1.5"
-                  >
+                    >
                     <FileText className="w-4 h-4" /> Cetak
-                  </a>
+                  </button>
 
                   <div className="flex items-center gap-2 bg-white rounded-xl px-3 py-1.5 text-slate-800 text-xs font-bold shadow-md">
                     <span className="text-[10px] text-slate-400 uppercase font-semibold">UNIT:</span>
