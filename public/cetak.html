@@ -1328,16 +1328,32 @@ renderTableData(unitFilterAktif);
       let pageNumberCounter = 3;
 
       targetDivisions.forEach((div) => {
-        const divTemplates = templatesData.filter(t => Number(t.division_id) === Number(div.id));
+        const activeIkuMap = new Map(
+          (ikusData || [])
+          .filter(i => !i.deleted_at && i.is_active !== false)
+          .map(i => [Number(i.id), i])
+        );
+        
+        const divTemplates = templatesData.filter(t => {
+          const samaDivisi = Number(t.division_id) === Number(div.id);
+          const bukanHapus = !t.deleted_at && t.is_active !== false;
+          const punyaIkuValid = !t.iku_id || activeIkuMap.has(Number(t.iku_id));
+          return samaDivisi && bukanHapus && punyaIkuValid;
+        });
         if (divTemplates.length === 0) return;
-
+        
         const groups = [];
         const map = new Map();
-
+        
         divTemplates.forEach(tpl => {
-          const key = tpl.iku_id ? Number(tpl.iku_id) : `umum_${tpl.division_id}`;
+          const ikuIdNum = tpl.iku_id ? Number(tpl.iku_id) : null;
+          const ikuObj = ikuIdNum ? activeIkuMap.get(ikuIdNum) : null;
+          
+          // Lewati template yang terikat IKU tetapi IKU-nya sudah tidak ada di daftar aktif
+          if (ikuIdNum && !ikuObj) return;
+          
+          const key = ikuIdNum ? `iku_${ikuIdNum}` : `umum_${tpl.division_id}`;
           if (!map.has(key)) {
-            const ikuObj = ikusData.find(i => Number(i.id) === Number(tpl.iku_id));
             const newGroup = { iku: ikuObj, division_id: tpl.division_id, items: [] };
             map.set(key, newGroup);
             groups.push(newGroup);
