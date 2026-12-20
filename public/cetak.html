@@ -758,14 +758,39 @@ renderTableData(unitFilterAktif);
           const list = await catRes.json();
           if (Array.isArray(list)) {
             list.forEach(item => {
-              catatanMap[item.template_id] = item.catatan || '';
+              const teks = (item.catatan || '').toString().trim();
+              if (teks) {
+                catatanMap[String(item.template_id)] = teks;
+              }
             });
           }
         }
       } catch (e) {
         console.warn('Kendala memuat catatan:', e);
       }
-    }
+
+  // Fallback & agregasi dari general_notes di submissionsData untuk bulan aktif
+  if (Array.isArray(submissionsData) && submissionsData.length) {
+    const groupedNotes = {};
+    submissionsData
+      .filter(s => String(s.submission_date || '').startsWith(bln))
+      .forEach(s => {
+        const key = String(s.template_id ?? '');
+        const note = (s.general_notes ?? '').toString().trim();
+        if (!key || !note) return;
+        if (!groupedNotes[key]) groupedNotes[key] = [];
+        if (!groupedNotes[key].includes(note)) {
+          groupedNotes[key].push(note);
+        }
+      });
+
+    Object.entries(groupedNotes).forEach(([key, notes]) => {
+      if (!catatanMap[key]) {
+        catatanMap[key] = notes.join('; ');
+      }
+    });
+  }
+}
 
     function getNamaBulanTahun(blnStr) {
       const [thn, bln] = blnStr.split('-');
